@@ -324,11 +324,9 @@ def guardar_predicciones(
     # Generar df de predicciones completas: Se extraen fecha y moneda de X_train
     df_pred_train = X_train.index.to_frame(index=False)[["date", "Currency"]]
     df_pred_train["Prediction"] = y_pred_train
-    df_pred_train["Split"] = "train"
 
     df_pred_live = X_live.index.to_frame(index=False)[["date", "Currency"]]
     df_pred_live["Prediction"] = y_pred_live
-    df_pred_live["Split"] = "live"
 
     df_pred = pd.concat([df_pred_train, df_pred_live], axis=0, ignore_index=True)
 
@@ -571,7 +569,8 @@ python -m src.modeling --evaluar
 '''
 def main(
         nombre_modelo:str,
-        evaluar:bool=False,             
+        evaluar:bool=False,
+        guarda_predicciones:bool=True             
 ):
     # Preprocesar datos clean, separando variables y datos "live"
     X_train, y_train, X_live, _, ultima_fecha = preprocesar_datos()
@@ -602,7 +601,6 @@ def main(
         y_pred_train = pipe.predict(X_train)
 
         # Almacenar predicciones completas (para Backtesting)
-        guarda_predicciones = True
         if guarda_predicciones:
             guardar_predicciones(
                 X_train=X_train,

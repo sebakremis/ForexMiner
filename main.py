@@ -20,7 +20,7 @@ def main():
     extraer()
     transformar()
     filtrar()
-    modelar(modelo="rf", evaluar=True)
+    modelar(nombre_modelo="ridge", evaluar=True)
 
 
 if __name__ == '__main__':
